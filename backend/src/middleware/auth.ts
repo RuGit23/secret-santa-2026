@@ -29,7 +29,7 @@ export function getCookieOptions(maxAgeMs: number) {
   return {
     httpOnly: true,
     secure: config.isProd,
-    sameSite: 'lax' as const,
+    sameSite: config.isProd ? ('none' as const) : ('lax' as const),
     maxAge: maxAgeMs,
     path: '/',
   };
